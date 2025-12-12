@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobão Setups | Monte seu PC</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-wolf-pack-battalion"></i> LOBÃO<span>SETUPS</span>
+        </div>
+        <div class="header-info">
+            <span>Melhores Preços do Brasil</span>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        
+        <main class="catalogo-container">
+            <div class="hero-banner">
+                <h2>Monte a Máquina dos Sonhos</h2>
+                <p>Hardware de elite e periféricos de alta performance.</p>
+            </div>
+
+            <nav class="filtros">
+                <button class="btn-filter active" onclick="filtrar('todos')"><i class="fa-solid fa-border-all"></i> Tudo</button>
+                <button class="btn-filter" onclick="filtrar('cpu')"><i class="fa-solid fa-microchip"></i> CPUs</button>
+                <button class="btn-filter" onclick="filtrar('placa-mae')"><i class="fa-solid fa-chess-board"></i> Placas-Mãe</button>
+                <button class="btn-filter" onclick="filtrar('gpu')"><i class="fa-solid fa-gamepad"></i> GPUs</button>
+                <button class="btn-filter" onclick="filtrar('ram')"><i class="fa-solid fa-memory"></i> RAM</button>
+                <button class="btn-filter" onclick="filtrar('armazenamento')"><i class="fa-solid fa-hdd"></i> SSD</button>
+                <button class="btn-filter" onclick="filtrar('fonte')"><i class="fa-solid fa-plug"></i> Fontes</button>
+                <button class="btn-filter" onclick="filtrar('perifericos')"><i class="fa-solid fa-keyboard"></i> Periféricos</button>
+            </nav>
+
+            <section id="grid-produtos" class="grid-produtos">
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <div class="cart-panel">
+                <div class="cart-header">
+                    <h3><i class="fa-solid fa-cart-shopping"></i> Seu Carrinho</h3>
+                    <button onclick="limparCarrinho()" class="btn-small">Limpar</button>
+                </div>
+
+                <div id="lista-carrinho" class="cart-items">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-ghost"></i>
+                        <p>Carrinho vazio.</p>
+                    </div>
+                </div>
+
+                <div class="energy-panel">
+                    <div class="energy-labels">
+                        <span>Consumo: <b id="watts-consumo">0W</b></span>
+                        <span>Fonte: <b id="watts-fonte">0W</b></span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="energy-bar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="energy-status" class="status-text neutral">Aguardando fonte...</p>
+                </div>
+
+                <div class="cart-footer">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span id="preco-total">R$ 0,00</span>
+                    </div>
+                    <button id="btn-checkout" onclick="finalizarCompra()">
+                        Finalizar Pedido <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
